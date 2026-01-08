@@ -34,9 +34,21 @@ else					# If NF is odd
 	AD = SB*W + SD*W*(NF-1)/2;
 endif
 
+# Computing SCA
+SCA = (SCREF^2/W)*(1/SC - 1/(SC+W));
+
+# Computing SCB
+SCB = ((SCREF/10)*SC*exp(-10*SC/SCREF) + (SCREF^2/100)*exp(-10*SC/SCREF) - (SCREF/10)*(SC+W)*exp(-10*(SC+W)/SCREF) - (SCREF^2/100)*exp(-10*(SC+W)/SCREF))/(W*SCREF);
+
+# Computing SCC
+SCC = ((SCREF/20)*SC*exp(-20*SC/SCREF) + (SCREF^2/400)*exp(-20*SC/SCREF) - (SCREF/20)*(SC+W)*exp(-20*(SC+W)/SCREF) - (SCREF^2/400)*exp(-20*(SC+W)/SCREF))/(W*SCREF);
+
 # Checking for correctness till now
 disp("SD = "), disp(SD)
 disp("PD = "), disp(PD)
 disp("PS = "), disp(PS)
 disp("AD = "), disp(AD)
 disp("AS = "), disp(AS)
+disp("SCA = "), disp(SCA)
+disp("SCB = "), disp(SCB)
+disp("SCC = "), disp(SCC)
