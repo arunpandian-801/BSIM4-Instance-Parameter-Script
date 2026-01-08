@@ -14,6 +14,11 @@ W = input("Enter width, W (in m): ")
 L = input("Enter Length, L (in m): ")
 NF = input("Enter No of Fingers, N: ")
 
+# If NF>1, then Width for each finger is W/NF.
+if (NF > 1)
+	W = W/NF;
+endif
+
 # Computing SD
 if (NF > 1)
 	SD = 200e-9;		# separtion of Gate poly when there are more fingers is 200 nm.
@@ -43,6 +48,11 @@ SCB = ((SCREF/10)*SC*exp(-10*SC/SCREF) + (SCREF^2/100)*exp(-10*SC/SCREF) - (SCRE
 # Computing SCC
 SCC = ((SCREF/20)*SC*exp(-20*SC/SCREF) + (SCREF^2/400)*exp(-20*SC/SCREF) - (SCREF/20)*(SC+W)*exp(-20*(SC+W)/SCREF) - (SCREF^2/400)*exp(-20*(SC+W)/SCREF))/(W*SCREF);
 
+# Correcting the Width as W*NF.
+if (NF > 1)
+	W = W*NF;
+endif
+
 # Checking for correctness till now
 disp("SD = "), disp(SD)
 disp("PD = "), disp(PD)
@@ -52,3 +62,4 @@ disp("AS = "), disp(AS)
 disp("SCA = "), disp(SCA)
 disp("SCB = "), disp(SCB)
 disp("SCC = "), disp(SCC)
+disp("W = "), disp(W)
