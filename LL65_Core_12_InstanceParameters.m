@@ -1,0 +1,1 @@
+# To be used for 1.2 V Core Mosfet. Both N and P Mosfets
