@@ -12,7 +12,7 @@ SB = 160e-9;	# (No idea what this is either)
 # Collecting Input Parameters
 W = input("Enter width, W (in m): ")
 L = input("Enter Length, L (in m): ")
-NF = input("Enter No of Fingers, N: ")
+NF = input("Enter No of Fingers (Pure integer. No fraction or Zero please), N: ")
 
 # If NF>1, then Width for each finger is W/NF.
 if (NF > 1)
@@ -53,13 +53,5 @@ if (NF > 1)
 	W = W*NF;
 endif
 
-# Checking for correctness till now
-disp("SD = "), disp(SD)
-disp("PD = "), disp(PD)
-disp("PS = "), disp(PS)
-disp("AD = "), disp(AD)
-disp("AS = "), disp(AS)
-disp("SCA = "), disp(SCA)
-disp("SCB = "), disp(SCB)
-disp("SCC = "), disp(SCC)
-disp("W = "), disp(W)
+# Final SPICE INSTANCE LINE
+printf("W=%d L=%d NF=%d SA=%d SB=%d SD=%d AD=%d AS=%d PD=%d PS=%d SCA=%d SCB=%d SCC=%d \n",W, L, NF, SA, SB, SD, AD, AS, PD, PS, SCA, SCB, SCC)
